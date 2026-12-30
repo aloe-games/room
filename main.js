@@ -55,7 +55,7 @@ function build_world(scene, resources) {
     add_model(scene, resources, "pcScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
     add_model(scene, resources, "macScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
 
-    const light = new THREE.AmbientLight(new THREE.Color("white"))
+    const light = new THREE.AmbientLight(new THREE.Color("white"), 0.8)
     scene.add(light)
     const pcLights = new THREE.Group()
     for (let i = 0; i < 2; i++) {
