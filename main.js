@@ -31,6 +31,8 @@ function load_resources(assets, callback) {
 const renderer = new THREE.WebGLRenderer({antialias: true})
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.setPixelRatio(window.devicePixelRatio)
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFShadowMap
 document.body.appendChild(renderer.domElement)
 const camera = new THREE.PerspectiveCamera(25, window.innerWidth / window.innerHeight)
 const controls = new OrbitControls(camera, renderer.domElement)
@@ -80,17 +82,14 @@ function build_world(scene, resources) {
         tvLights.add(pinkLight)
     }
     scene.add(tvLights)
-    const lantern = create_lantern()
-    lantern.position.set(0.9, 1.1, 2)
-    scene.add(lantern)
+    const lantern = add_lantern(scene)
     return {lights: {pcLights, deskLights, tvLights}, lantern}
 }
 
-function create_lantern() {
+function add_lantern(scene) {
     const lantern = new THREE.Group()
     const wood = new THREE.MeshStandardMaterial({color: new THREE.Color("SaddleBrown")})
     const bottom = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), wood)
-    bottom.castShadow = true
     const left = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1, 0.1), wood)
     left.position.y = 0.5
     left.position.z = 0.5
@@ -101,14 +100,15 @@ function create_lantern() {
     right.castShadow = true
     const top = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), wood)
     top.position.y = 1
-	top.castShadow = true
-    const greenLight = new THREE.PointLight(new THREE.Color("LimeGreen"), 10)
+    const greenLight = new THREE.PointLight(new THREE.Color("LightYellow"), 30)
     greenLight.position.y = 0.5
     greenLight.castShadow = true
-	const box = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshBasicMaterial({color: new THREE.Color("LimeGreen")}))
+	const box = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshBasicMaterial({color: new THREE.Color("LightYellow")}))
 	box.position.y = 0.5
     lantern.add(bottom, left, right, top, greenLight, box)
-    return lantern
+    lantern.position.set(0.9, 1.1, 2)
+    scene.add(lantern)
+    return greenLight
 }
 
 function show_ui(lights) {
@@ -127,5 +127,13 @@ load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScre
     scene.add(camera)
     let {lights, lantern} = build_world(scene, resources)
     show_ui(lights)
-    renderer.setAnimationLoop(() => renderer.render(scene, camera))
+    let frame = 0;
+    renderer.setAnimationLoop(() => {
+        frame += 1;
+        if (frame % 20 == 0) {
+            lantern.position.x += Math.sin(frame) / 100
+            lantern.position.z += Math.cos(frame) / 100
+        }
+        renderer.render(scene, camera)
+    })
 })
