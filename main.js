@@ -83,31 +83,32 @@ function build_world(scene, resources) {
         tvLights.add(pinkLight)
     }
     scene.add(tvLights)
-    const lantern = add_lantern(scene)
+    const lantern = add_lantern(scene, resources["woodTexture.jpg"])
     return {lights: {pcLights, deskLights, tvLights}, lantern}
 }
 
-function add_lantern(scene) {
+function add_lantern(scene, woodTexture) {
+    const color = new THREE.Color("PapayaWhip")
     const lantern = new THREE.Group()
-    const wood = new THREE.MeshStandardMaterial({color: new THREE.Color("SaddleBrown")})
-    const bottom = new THREE.Mesh(new RoundedBoxGeometry(1, 0.2, 1), wood)
-    const left = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.1), wood)
+    const wood = new THREE.MeshStandardMaterial({map: woodTexture})
+    const bottom = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.075, 1), wood)
+    const left = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.075), wood)
     left.position.y = 0.5
     left.position.z = 0.5
     left.castShadow = true
-    const right = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.1), wood)
+    const right = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.075), wood)
     right.position.y = 0.5
     right.position.z = -0.5
     right.castShadow = true
-    const top = new THREE.Mesh(new RoundedBoxGeometry(1, 0.2, 1), wood)
+    const top = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.075, 1), wood)
     top.position.y = 1
-    const light = new THREE.PointLight(new THREE.Color("LightYellow"), 30)
+    const light = new THREE.PointLight(color, 10)
     light.position.y = 0.5
     light.castShadow = true
-	const box = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.9, 0.7), new THREE.MeshBasicMaterial({color: new THREE.Color("LightYellow")}))
+	const box = new THREE.Mesh(new RoundedBoxGeometry(0.6, 0.9, 0.6), new THREE.MeshBasicMaterial({color}))
 	box.position.y = 0.5
     lantern.add(bottom, left, right, top, light, box)
-    lantern.position.set(0.9, 1, 2)
+    lantern.position.set(1, 1.03, 2.3)
     scene.add(lantern)
     return light
 }
@@ -123,14 +124,14 @@ function show_ui(lights) {
     gui.add(musicSettings, "enabled").name("backgroundMusic").onChange((enabled) => {if (enabled) {audio.play().catch(console.error)} else {audio.pause()}})
 }
 
-load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
+load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "woodTexture.jpg", "roomModel.glb"], (resources) => {
     const scene = new THREE.Scene()
     scene.add(camera)
     let {lights, lantern} = build_world(scene, resources)
     show_ui(lights)
-    let frame = 0;
+    let frame = 0
     renderer.setAnimationLoop(() => {
-        frame += 1;
+        frame += 1
         if (frame % 20 == 0) {
             lantern.position.x += Math.sin(frame) / 100
             lantern.position.z += Math.cos(frame) / 100
