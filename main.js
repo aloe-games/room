@@ -54,8 +54,7 @@ function build_world(scene, resources) {
     add_model(scene, resources, "lampModel.glb", new THREE.MeshBasicMaterial({color: "white"}))
     add_model(scene, resources, "pcScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
     add_model(scene, resources, "macScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
-
-    const light = new THREE.AmbientLight(new THREE.Color("white"), 0.8)
+    const light = new THREE.AmbientLight(new THREE.Color("white"))
     scene.add(light)
     const pcLights = new THREE.Group()
     for (let i = 0; i < 2; i++) {
@@ -78,7 +77,6 @@ function build_world(scene, resources) {
         tvLights.add(pinkLight)
     }
     scene.add(tvLights)
-
     return {pcLights, deskLights, tvLights}
 }
 
@@ -88,6 +86,9 @@ function show_ui(lights) {
         const settings = {color: `#${group.children[0].color.getHexString()}`}
         gui.addFolder(name).addColor(settings, "color").onChange((value) => {group.children.forEach(light => {light.color.set(value)})})
     })
+    const audio = document.getElementById("backgroundMusic");
+    const musicSettings = {enabled: false};
+    gui.add(musicSettings, "enabled").name("backgroundMusic").onChange((enabled) => {if (enabled) {audio.play().catch(console.error)} else {audio.pause()}})
 }
 
 load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
