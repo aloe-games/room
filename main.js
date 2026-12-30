@@ -40,7 +40,10 @@ controls.update()
 
 function add_model(scene, resources, key, material) {
     const model = resources[key].scene.children[0]
-    model.traverse((mesh) => mesh.material = material)
+    model.traverse((mesh) => {
+        mesh.material = material
+        mesh.receiveShadow = true
+    })
     scene.add(model)
 }
 
@@ -77,7 +80,35 @@ function build_world(scene, resources) {
         tvLights.add(pinkLight)
     }
     scene.add(tvLights)
-    return {pcLights, deskLights, tvLights}
+    const lantern = create_lantern()
+    lantern.position.set(0.9, 1.1, 2)
+    scene.add(lantern)
+    return {lights: {pcLights, deskLights, tvLights}, lantern}
+}
+
+function create_lantern() {
+    const lantern = new THREE.Group()
+    const wood = new THREE.MeshStandardMaterial({color: new THREE.Color("SaddleBrown")})
+    const bottom = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), wood)
+    bottom.castShadow = true
+    const left = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1, 0.1), wood)
+    left.position.y = 0.5
+    left.position.z = 0.5
+    left.castShadow = true
+    const right = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1, 0.1), wood)
+    right.position.y = 0.5
+    right.position.z = -0.5
+    right.castShadow = true
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), wood)
+    top.position.y = 1
+	top.castShadow = true
+    const greenLight = new THREE.PointLight(new THREE.Color("LimeGreen"), 10)
+    greenLight.position.y = 0.5
+    greenLight.castShadow = true
+	const box = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshBasicMaterial({color: new THREE.Color("LimeGreen")}))
+	box.position.y = 0.5
+    lantern.add(bottom, left, right, top, greenLight, box)
+    return lantern
 }
 
 function show_ui(lights) {
@@ -94,7 +125,7 @@ function show_ui(lights) {
 load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
     const scene = new THREE.Scene()
     scene.add(camera)
-    let lights = build_world(scene, resources)
+    let {lights, lantern} = build_world(scene, resources)
     show_ui(lights)
     renderer.setAnimationLoop(() => renderer.render(scene, camera))
 })
