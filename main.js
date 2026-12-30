@@ -56,30 +56,21 @@ function build_world(scene, resources) {
 
     const light = new THREE.AmbientLight(new THREE.Color("white"));
     scene.add(light);
-
-    const blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 40);
-    blueLight.position.set(0.15, 3.5, -4.9);
-    scene.add(blueLight);
-
-    const orangeLight1 = new THREE.PointLight(new THREE.Color("GoldenRod"), 20);
-    orangeLight1.position.set(-0.85, 2, -4.9);
-    scene.add(orangeLight1);
-
-    const orangeLight2 = new THREE.PointLight(new THREE.Color("GoldenRod"), 20);
-    orangeLight2.position.set(1.15, 2, -4.9);
-    scene.add(orangeLight2);
-
-    const pinkLight1 = new THREE.PointLight(new THREE.Color("HotPink"), 20);
-    pinkLight1.position.set(4.35, 3.2, 0.1);
-    scene.add(pinkLight1);
-
-    const pinkLight2 = new THREE.PointLight(new THREE.Color("HotPink"), 20);
-    pinkLight2.position.set(4.35, 3.2, 1.75);
-    scene.add(pinkLight2);
-
-    const pinkLight3 = new THREE.PointLight(new THREE.Color("HotPink"), 20);
-    pinkLight3.position.set(4.35, 3.2, 3.4);
-    scene.add(pinkLight3);
+    for (let i = 0; i < 2; i++) {
+        let blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 30);
+        blueLight.position.set(-0.3 + (i * 1.2), 3.4, -5);
+        scene.add(blueLight);
+    }
+    for (let i = 0; i < 3; i++) {
+        let orangeLight = new THREE.PointLight(new THREE.Color("GoldenRod"), 20);
+        orangeLight.position.set(-1 + (i * 1.5), 2, -5);
+        scene.add(orangeLight);
+    }
+    for (let i = 0; i < 4; i++) {
+        let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 15);
+        pinkLight.position.set(4.35, 3.2, 0.4 + (i * 0.95));
+        scene.add(pinkLight);
+    }
 }
 
 load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
