@@ -46,15 +46,9 @@ function add_model(scene, resources, key, material) {
 function build_world(scene, resources) {
     const roomTexture = resources["roomTexture.jpg"]
     roomTexture.flipY = false
-    const roomLightMap = resources["roomLightMap.jpg"]
-    roomLightMap.flipY = false
     const roomMaterial = new THREE.ShaderMaterial({
         uniforms: {
             uBakedNightTexture: {value: roomTexture},
-            uLightMapTexture: {value: roomLightMap},
-            uLightTvColor: {value: new THREE.Color("HotPink")},
-            uLightDeskColor: {value: new THREE.Color("GoldenRod")},
-            uLightPcColor: {value: new THREE.Color("CornflowerBlue")},
         }, vertexShader: `
             varying vec2 vUv;
             void main() {
@@ -63,22 +57,9 @@ function build_world(scene, resources) {
             }`, fragmentShader: `
             uniform sampler2D uBakedNightTexture;
             uniform sampler2D uLightMapTexture;
-            uniform vec3 uLightTvColor;
-            uniform vec3 uLightDeskColor;
-            uniform vec3 uLightPcColor;
             varying vec2 vUv;
-            vec3 blendLighten(vec3 base, vec3 blend) {
-                return vec3(max(base.r, blend.r), max(base.g, blend.g), max(base.b, blend.b));
-            }
-            vec3 blendLighten(vec3 base, vec3 blend, float opacity) {
-                return (blendLighten(base, blend) * opacity + base * (1.0 - opacity));
-            }
             void main() {
                 vec3 bakedColor = texture2D(uBakedNightTexture, vUv).rgb;
-                vec3 lightMapColor = texture2D(uLightMapTexture, vUv).rgb;
-                bakedColor = blendLighten(bakedColor, uLightTvColor, lightMapColor.r * 1.5);
-                bakedColor = blendLighten(bakedColor, uLightPcColor, lightMapColor.b * 1.5);
-                bakedColor = blendLighten(bakedColor, uLightDeskColor, lightMapColor.g * 1.5);
                 gl_FragColor = vec4(bakedColor, 1.0);
             }`
     })
@@ -87,9 +68,45 @@ function build_world(scene, resources) {
     add_model(scene, resources, "lampModel.glb", new THREE.MeshBasicMaterial({color: "white"}))
     add_model(scene, resources, "pcScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
     add_model(scene, resources, "macScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
+
+    const light = new THREE.AmbientLight(new THREE.Color("white"), 0.4);
+    scene.add(light);
+
+    const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(9.9, 6.5), new THREE.MeshStandardMaterial({color: "white", roughness: 1.0, metalness: 0.0}))
+    leftWall.position.set(0, 3.1, -5.15);
+    scene.add(leftWall);
+
+    const blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 20);
+    blueLight.position.set(0.15, 3.5, -4);
+    scene.add(blueLight);
+
+    const orangeLight1 = new THREE.PointLight(new THREE.Color("GoldenRod"), 10);
+    orangeLight1.position.set(-0.85, 2, -4);
+    scene.add(orangeLight1);
+
+    const orangeLight2 = new THREE.PointLight(new THREE.Color("GoldenRod"), 10);
+    orangeLight2.position.set(1.15, 2, -4);
+    scene.add(orangeLight2);
+
+    const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(9.7, 6.5), new THREE.MeshStandardMaterial({color: new THREE.Color("white"), roughness: 1.0, metalness: 0.0}))
+    rightWall.rotation.y = -Math.PI/2;
+    rightWall.position.set(4.68, 3.1, -0.35);
+    scene.add(rightWall);
+
+    const pinkLight1 = new THREE.PointLight(new THREE.Color("HotPink"), 10);
+    pinkLight1.position.set(4.15, 3, 0.1);
+    scene.add(pinkLight1);
+
+    const pinkLight2 = new THREE.PointLight(new THREE.Color("HotPink"), 10);
+    pinkLight2.position.set(4.15, 3, 1.75);
+    scene.add(pinkLight2);
+
+    const pinkLight3 = new THREE.PointLight(new THREE.Color("HotPink"), 10);
+    pinkLight3.position.set(4.15, 3, 3.4);
+    scene.add(pinkLight3);
 }
 
-load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb", "roomLightMap.jpg"], (resources) => {
+load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
     const scene = new THREE.Scene()
     scene.add(camera)
     build_world(scene, resources)
