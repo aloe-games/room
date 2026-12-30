@@ -3,6 +3,7 @@ import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js"
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js"
 import {OrbitControls} from "three/addons/controls/OrbitControls.js"
 import {GUI} from "three/addons/libs/lil-gui.module.min.js"
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 
 function load_resources(assets, callback) {
     const texture_loader = new THREE.TextureLoader()
@@ -89,26 +90,26 @@ function build_world(scene, resources) {
 function add_lantern(scene) {
     const lantern = new THREE.Group()
     const wood = new THREE.MeshStandardMaterial({color: new THREE.Color("SaddleBrown")})
-    const bottom = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), wood)
-    const left = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1, 0.1), wood)
+    const bottom = new THREE.Mesh(new RoundedBoxGeometry(1, 0.2, 1), wood)
+    const left = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.1), wood)
     left.position.y = 0.5
     left.position.z = 0.5
     left.castShadow = true
-    const right = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1, 0.1), wood)
+    const right = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.1), wood)
     right.position.y = 0.5
     right.position.z = -0.5
     right.castShadow = true
-    const top = new THREE.Mesh(new THREE.BoxGeometry(1, 0.2, 1), wood)
+    const top = new THREE.Mesh(new RoundedBoxGeometry(1, 0.2, 1), wood)
     top.position.y = 1
-    const greenLight = new THREE.PointLight(new THREE.Color("LightYellow"), 30)
-    greenLight.position.y = 0.5
-    greenLight.castShadow = true
-	const box = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshBasicMaterial({color: new THREE.Color("LightYellow")}))
+    const light = new THREE.PointLight(new THREE.Color("LightYellow"), 30)
+    light.position.y = 0.5
+    light.castShadow = true
+	const box = new THREE.Mesh(new RoundedBoxGeometry(0.7, 0.9, 0.7), new THREE.MeshBasicMaterial({color: new THREE.Color("LightYellow")}))
 	box.position.y = 0.5
-    lantern.add(bottom, left, right, top, greenLight, box)
-    lantern.position.set(0.9, 1.1, 2)
+    lantern.add(bottom, left, right, top, light, box)
+    lantern.position.set(0.9, 1, 2)
     scene.add(lantern)
-    return greenLight
+    return light
 }
 
 function show_ui(lights) {
