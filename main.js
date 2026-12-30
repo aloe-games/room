@@ -46,30 +46,30 @@ function add_model(scene, resources, key, material) {
 function build_world(scene, resources) {
     const roomTexture = resources["roomTexture.jpg"]
     roomTexture.flipY = false
-    const roomMaterial = new THREE.MeshStandardMaterial({map: roomTexture});
-    roomTexture.colorSpace = THREE.SRGBColorSpace;
+    const roomMaterial = new THREE.MeshStandardMaterial({map: roomTexture})
+    roomTexture.colorSpace = THREE.SRGBColorSpace
     add_model(scene, resources, "roomModel.glb", roomMaterial)
     add_model(scene, resources, "chairModel.glb", roomMaterial)
     add_model(scene, resources, "lampModel.glb", new THREE.MeshBasicMaterial({color: "white"}))
     add_model(scene, resources, "pcScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
     add_model(scene, resources, "macScreenModel.glb", new THREE.MeshBasicMaterial({color: "black"}))
 
-    const light = new THREE.AmbientLight(new THREE.Color("white"));
-    scene.add(light);
+    const light = new THREE.AmbientLight(new THREE.Color("white"))
+    scene.add(light)
     for (let i = 0; i < 2; i++) {
-        let blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 30);
-        blueLight.position.set(-0.3 + (i * 1.2), 3.4, -5);
-        scene.add(blueLight);
+        let blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 30)
+        blueLight.position.set(-0.3 + (i * 1.2), 3.4, -5)
+        scene.add(blueLight)
     }
     for (let i = 0; i < 3; i++) {
-        let orangeLight = new THREE.PointLight(new THREE.Color("GoldenRod"), 20);
-        orangeLight.position.set(-1 + (i * 1.5), 2, -5);
-        scene.add(orangeLight);
+        let orangeLight = new THREE.PointLight(new THREE.Color("GoldenRod"), 20)
+        orangeLight.position.set(-1 + (i * 1.5), 2, -5)
+        scene.add(orangeLight)
     }
     for (let i = 0; i < 4; i++) {
-        let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 15);
-        pinkLight.position.set(4.35, 3.2, 0.4 + (i * 0.95));
-        scene.add(pinkLight);
+        let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 15)
+        pinkLight.position.set(4.35, 3.2, 0.4 + (i * 0.95))
+        scene.add(pinkLight)
     }
 }
 
