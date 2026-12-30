@@ -73,7 +73,7 @@ function build_world(scene, resources) {
     scene.add(deskLights)
     const tvLights = new THREE.Group()
     for (let i = 0; i < 4; i++) {
-        let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 15)
+        let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 20)
         pinkLight.position.set(4.35, 3.2, 0.4 + (i * 0.95))
         tvLights.add(pinkLight)
     }
