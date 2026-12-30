@@ -2,11 +2,12 @@ import * as THREE from "three"
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js"
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js"
 import {OrbitControls} from "three/addons/controls/OrbitControls.js"
+import {GUI} from "three/addons/libs/lil-gui.module.min.js"
 
 function load_resources(assets, callback) {
     const texture_loader = new THREE.TextureLoader()
     const draco_loader = new DRACOLoader()
-    draco_loader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/")
+    draco_loader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.9/")
     const gltf_loader = new GLTFLoader()
     gltf_loader.setDRACOLoader(draco_loader)
     let loaded = {}
@@ -56,7 +57,6 @@ function build_world(scene, resources) {
 
     const light = new THREE.AmbientLight(new THREE.Color("white"))
     scene.add(light)
-
     const pcLights = new THREE.Group()
     for (let i = 0; i < 2; i++) {
         let blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 30)
@@ -64,7 +64,6 @@ function build_world(scene, resources) {
         pcLights.add(blueLight)
     }
     scene.add(pcLights)
-
     const deskLights = new THREE.Group()
     for (let i = 0; i < 3; i++) {
         let orangeLight = new THREE.PointLight(new THREE.Color("GoldenRod"), 20)
@@ -72,7 +71,6 @@ function build_world(scene, resources) {
         deskLights.add(orangeLight)
     }
     scene.add(deskLights)
-
     const tvLights = new THREE.Group()
     for (let i = 0; i < 4; i++) {
         let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 15)
@@ -84,9 +82,18 @@ function build_world(scene, resources) {
     return {pcLights, deskLights, tvLights}
 }
 
+function show_ui(lights) {
+    const gui = new GUI()
+    Object.entries(lights).forEach(([name, group]) => {
+        const settings = {color: `#${group.children[0].color.getHexString()}`}
+        gui.addFolder(name).addColor(settings, "color").onChange((value) => {group.children.forEach(light => {light.color.set(value)})})
+    })
+}
+
 load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
     const scene = new THREE.Scene()
     scene.add(camera)
     let lights = build_world(scene, resources)
+    show_ui(lights)
     renderer.setAnimationLoop(() => renderer.render(scene, camera))
 })
