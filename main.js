@@ -56,26 +56,37 @@ function build_world(scene, resources) {
 
     const light = new THREE.AmbientLight(new THREE.Color("white"))
     scene.add(light)
+
+    const pcLights = new THREE.Group()
     for (let i = 0; i < 2; i++) {
         let blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 30)
         blueLight.position.set(-0.3 + (i * 1.2), 3.4, -5)
-        scene.add(blueLight)
+        pcLights.add(blueLight)
     }
+    scene.add(pcLights)
+
+    const deskLights = new THREE.Group()
     for (let i = 0; i < 3; i++) {
         let orangeLight = new THREE.PointLight(new THREE.Color("GoldenRod"), 20)
         orangeLight.position.set(-1 + (i * 1.5), 2, -5)
-        scene.add(orangeLight)
+        deskLights.add(orangeLight)
     }
+    scene.add(deskLights)
+
+    const tvLights = new THREE.Group()
     for (let i = 0; i < 4; i++) {
         let pinkLight = new THREE.PointLight(new THREE.Color("HotPink"), 15)
         pinkLight.position.set(4.35, 3.2, 0.4 + (i * 0.95))
-        scene.add(pinkLight)
+        tvLights.add(pinkLight)
     }
+    scene.add(tvLights)
+
+    return {pcLights, deskLights, tvLights}
 }
 
 load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "roomModel.glb"], (resources) => {
     const scene = new THREE.Scene()
     scene.add(camera)
-    build_world(scene, resources)
+    let lights = build_world(scene, resources)
     renderer.setAnimationLoop(() => renderer.render(scene, camera))
 })
