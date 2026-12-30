@@ -57,28 +57,28 @@ function build_world(scene, resources) {
     const light = new THREE.AmbientLight(new THREE.Color("white"));
     scene.add(light);
 
-    const blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 20);
+    const blueLight = new THREE.PointLight(new THREE.Color("CornflowerBlue"), 40);
     blueLight.position.set(0.15, 3.5, -4.9);
     scene.add(blueLight);
 
-    const orangeLight1 = new THREE.PointLight(new THREE.Color("GoldenRod"), 10);
+    const orangeLight1 = new THREE.PointLight(new THREE.Color("GoldenRod"), 20);
     orangeLight1.position.set(-0.85, 2, -4.9);
     scene.add(orangeLight1);
 
-    const orangeLight2 = new THREE.PointLight(new THREE.Color("GoldenRod"), 10);
+    const orangeLight2 = new THREE.PointLight(new THREE.Color("GoldenRod"), 20);
     orangeLight2.position.set(1.15, 2, -4.9);
     scene.add(orangeLight2);
 
-    const pinkLight1 = new THREE.PointLight(new THREE.Color("HotPink"), 10);
-    pinkLight1.position.set(4.35, 3, 0.1);
+    const pinkLight1 = new THREE.PointLight(new THREE.Color("HotPink"), 20);
+    pinkLight1.position.set(4.35, 3.2, 0.1);
     scene.add(pinkLight1);
 
-    const pinkLight2 = new THREE.PointLight(new THREE.Color("HotPink"), 10);
-    pinkLight2.position.set(4.35, 3, 1.75);
+    const pinkLight2 = new THREE.PointLight(new THREE.Color("HotPink"), 20);
+    pinkLight2.position.set(4.35, 3.2, 1.75);
     scene.add(pinkLight2);
 
-    const pinkLight3 = new THREE.PointLight(new THREE.Color("HotPink"), 10);
-    pinkLight3.position.set(4.35, 3, 3.4);
+    const pinkLight3 = new THREE.PointLight(new THREE.Color("HotPink"), 20);
+    pinkLight3.position.set(4.35, 3.2, 3.4);
     scene.add(pinkLight3);
 }
 
