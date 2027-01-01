@@ -33,7 +33,7 @@ const renderer = new THREE.WebGLRenderer({antialias: true})
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.setPixelRatio(window.devicePixelRatio)
 renderer.shadowMap.enabled = true
-renderer.shadowMap.type = THREE.PCFShadowMap
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
 document.body.appendChild(renderer.domElement)
 const camera = new THREE.PerspectiveCamera(25, window.innerWidth / window.innerHeight)
 const controls = new OrbitControls(camera, renderer.domElement)
@@ -92,6 +92,7 @@ function add_lantern(scene, woodTexture) {
     const lantern = new THREE.Group()
     const wood = new THREE.MeshStandardMaterial({map: woodTexture})
     const bottom = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.075, 1), wood)
+    bottom.castShadow = true
     const left = new THREE.Mesh(new RoundedBoxGeometry(0.2, 1, 0.075), wood)
     left.position.y = 0.5
     left.position.z = 0.5
