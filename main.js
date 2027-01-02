@@ -2,7 +2,7 @@ import * as THREE from "three"
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js"
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js"
 import {OrbitControls} from "three/addons/controls/OrbitControls.js"
-import { build_world, show_ui } from "./scene.js"
+import {build_world, show_ui} from "./scene.js"
 
 function load_models(assets, callback) {
     const texture_loader = new THREE.TextureLoader()
