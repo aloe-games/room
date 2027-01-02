@@ -120,9 +120,6 @@ function show_ui(lights) {
         const settings = {color: `#${group.children[0].color.getHexString()}`}
         gui.addFolder(name).addColor(settings, "color").onChange((value) => {group.children.forEach(light => {light.color.set(value)})})
     })
-    const audio = document.getElementById("backgroundMusic")
-    const musicSettings = {enabled: false}
-    gui.add(musicSettings, "enabled").name("backgroundMusic").onChange((enabled) => {if (enabled) {audio.play().catch(console.error)} else {audio.pause()}})
 }
 
 load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "woodTexture.jpg", "roomModel.glb"], (resources) => {

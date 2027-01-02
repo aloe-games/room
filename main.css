@@ -2,6 +2,13 @@ body {
     margin: 0;
 }
 
+#music {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 48px;
+}
+
 a {
     color: white;
 }
@@ -9,7 +16,7 @@ a {
 .credits {
     position: absolute;
     bottom: 20px;
-    right: 20px;
+    left: 20px;
     color: white;
     text-align: right;
     font-family: sans-serif;
