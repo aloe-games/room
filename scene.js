@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
+import {GUI} from "three/addons/libs/lil-gui.module.min.js"
 
 function add_lantern(scene, woodTexture) {
     const color = new THREE.Color("PapayaWhip")
@@ -72,4 +73,12 @@ export function build_world(scene, resources) {
     scene.add(tvLights)
     const lantern = add_lantern(scene, resources["woodTexture.jpg"])
     return {lights: {pcLights, deskLights, tvLights}, lantern}
+}
+
+export function show_ui(lights) {
+    const gui = new GUI()
+    Object.entries(lights).forEach(([name, group]) => {
+        const settings = {color: `#${group.children[0].color.getHexString()}`}
+        gui.addFolder(name).addColor(settings, "color").onChange((value) => {group.children.forEach(light => {light.color.set(value)})})
+    })
 }

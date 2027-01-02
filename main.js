@@ -2,8 +2,7 @@ import * as THREE from "three"
 import {DRACOLoader} from "three/addons/loaders/DRACOLoader.js"
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js"
 import {OrbitControls} from "three/addons/controls/OrbitControls.js"
-import {GUI} from "three/addons/libs/lil-gui.module.min.js"
-import { build_world } from "./scene.js"
+import { build_world, show_ui } from "./scene.js"
 
 function load_models(assets, callback) {
     const texture_loader = new THREE.TextureLoader()
@@ -32,21 +31,13 @@ renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.setPixelRatio(window.devicePixelRatio)
 const timer = new THREE.Timer()
 renderer.shadowMap.enabled = true
-renderer.shadowMap.type = THREE.PCFSoftShadowMap
+renderer.shadowMap.type = THREE.PCFShadowMap
 document.body.appendChild(renderer.domElement)
 const camera = new THREE.PerspectiveCamera(25, window.innerWidth / window.innerHeight)
 const controls = new OrbitControls(camera, renderer.domElement)
 camera.position.set(-20, 20, 20)
 controls.target.set(0, 2, 0)
 controls.update()
-
-function show_ui(lights) {
-    const gui = new GUI()
-    Object.entries(lights).forEach(([name, group]) => {
-        const settings = {color: `#${group.children[0].color.getHexString()}`}
-        gui.addFolder(name).addColor(settings, "color").onChange((value) => {group.children.forEach(light => {light.color.set(value)})})
-    })
-}
 
 load_models(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "woodTexture.jpg", "roomModel.glb"], (models) => {
     const scene = new THREE.Scene()
