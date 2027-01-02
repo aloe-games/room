@@ -5,14 +5,13 @@ import {OrbitControls} from "three/addons/controls/OrbitControls.js"
 import {GUI} from "three/addons/libs/lil-gui.module.min.js"
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 
-function load_resources(assets, callback) {
+function load_models(assets, callback) {
     const texture_loader = new THREE.TextureLoader()
     const draco_loader = new DRACOLoader()
     draco_loader.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.9/")
     const gltf_loader = new GLTFLoader()
     gltf_loader.setDRACOLoader(draco_loader)
     let loaded = {}
-
     function load_next() {
         if (Object.keys(loaded).length >= assets.length) {
             callback(loaded)
@@ -25,13 +24,13 @@ function load_resources(assets, callback) {
             load_next()
         })
     }
-
     load_next()
 }
 
 const renderer = new THREE.WebGLRenderer({antialias: true})
 renderer.setSize(window.innerWidth, window.innerHeight)
 renderer.setPixelRatio(window.devicePixelRatio)
+const timer = new THREE.Timer()
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = THREE.PCFSoftShadowMap
 document.body.appendChild(renderer.domElement)
@@ -122,18 +121,15 @@ function show_ui(lights) {
     })
 }
 
-load_resources(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "woodTexture.jpg", "roomModel.glb"], (resources) => {
+load_models(["chairModel.glb", "lampModel.glb", "macScreenModel.glb", "pcScreenModel.glb", "roomTexture.jpg", "woodTexture.jpg", "roomModel.glb"], (models) => {
     const scene = new THREE.Scene()
     scene.add(camera)
-    let {lights, lantern} = build_world(scene, resources)
+    let {lights, lantern} = build_world(scene, models)
     show_ui(lights)
-    let frame = 0
     renderer.setAnimationLoop(() => {
-        frame += 1
-        if (frame % 20 == 0) {
-            lantern.position.x += Math.sin(frame) / 100
-            lantern.position.z += Math.cos(frame) / 100
-        }
+        timer.update()
+        const elapsedTime = timer.getElapsed()
+        lantern.position.x = Math.sin(elapsedTime) * 0.025 - 0.0125
         renderer.render(scene, camera)
     })
 })
